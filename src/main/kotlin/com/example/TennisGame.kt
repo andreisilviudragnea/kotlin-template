@@ -1,6 +1,9 @@
 package com.example
 
-class TennisGame(private val playerOneName: String, private val playerTwoName: String) {
+class TennisGame(
+    private val playerOneName: String,
+    private val playerTwoName: String,
+) {
     private var playerOneScore = 0
     private var playerTwoScore = 0
 
@@ -23,13 +26,12 @@ class TennisGame(private val playerOneName: String, private val playerTwoName: S
     private val isDeuce: Boolean
         get() = playerOneScore >= 3 && playerTwoScore == playerOneScore
 
-    private fun playerWithHighestScore(): String {
-        return if (playerOneScore > playerTwoScore) {
+    private fun playerWithHighestScore(): String =
+        if (playerOneScore > playerTwoScore) {
             playerOneName
         } else {
             playerTwoName
         }
-    }
 
     private fun hasWinner(): Boolean {
         if (playerTwoScore >= 4 && playerTwoScore >= playerOneScore + 2) return true
@@ -49,13 +51,12 @@ class TennisGame(private val playerOneName: String, private val playerTwoName: S
         playerTwoScore++
     }
 
-    private fun translateScore(score: Int): String {
-        return when (score) {
+    private fun translateScore(score: Int): String =
+        when (score) {
             3 -> "Forty"
             2 -> "Thirty"
             1 -> "Fifteen"
             0 -> "Love"
             else -> throw IllegalArgumentException("Illegal score: $score")
         }
-    }
 }

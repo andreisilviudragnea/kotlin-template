@@ -8,7 +8,9 @@ fun interface SeoGenerationPolicy {
     fun generateSeo(): String
 }
 
-class RandomSeoGenerationPolicy(private val len: Int) : SeoGenerationPolicy {
+class RandomSeoGenerationPolicy(
+    private val len: Int,
+) : SeoGenerationPolicy {
     override fun generateSeo(): String {
         val random = SecureRandom()
         val chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".toCharArray()
@@ -16,14 +18,19 @@ class RandomSeoGenerationPolicy(private val len: Int) : SeoGenerationPolicy {
     }
 }
 
-class IncrementalSeoPolicy(private var currentVal: AtomicInteger = AtomicInteger(1)) : SeoGenerationPolicy {
+class IncrementalSeoPolicy(
+    private var currentVal: AtomicInteger = AtomicInteger(1),
+) : SeoGenerationPolicy {
     override fun generateSeo(): String {
         val currentVal = currentVal.getAndIncrement()
         return currentVal.toString()
     }
 }
 
-class UrlShortenerService(private val shortenerUrl: URI, private val seoGenerationPolicy: SeoGenerationPolicy) {
+class UrlShortenerService(
+    private val shortenerUrl: URI,
+    private val seoGenerationPolicy: SeoGenerationPolicy,
+) {
     private val store = mutableMapOf<String, URI>()
 
     fun shortenUrl(
@@ -37,9 +44,7 @@ class UrlShortenerService(private val shortenerUrl: URI, private val seoGenerati
         return shortenUrlInternal(url, seo)
     }
 
-    fun shortenUrl(url: URI): URI {
-        return shortenUrlInternal(url, seoGenerationPolicy.generateSeo())
-    }
+    fun shortenUrl(url: URI): URI = shortenUrlInternal(url, seoGenerationPolicy.generateSeo())
 
     private fun shortenUrlInternal(
         url: URI,
@@ -49,7 +54,5 @@ class UrlShortenerService(private val shortenerUrl: URI, private val seoGenerati
         return URI("$shortenerUrl/$seo")
     }
 
-    fun expandUrl(shortUrl: URI): URI? {
-        return store[shortUrl.path]
-    }
+    fun expandUrl(shortUrl: URI): URI? = store[shortUrl.path]
 }

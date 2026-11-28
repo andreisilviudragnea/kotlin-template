@@ -2,9 +2,14 @@ package com.example.interview2
 
 import java.util.concurrent.atomic.AtomicInteger
 
-data class Account(var balance: AtomicInteger)
+data class Account(
+    var balance: AtomicInteger,
+)
 
-class InvalidAmountException(fromAmount: Int, actualAmount: Int) : RuntimeException() {
+class InvalidAmountException(
+    fromAmount: Int,
+    actualAmount: Int,
+) : RuntimeException() {
     override val message = "From amount is $fromAmount and actual amount is $actualAmount"
 }
 

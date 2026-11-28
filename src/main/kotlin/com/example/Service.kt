@@ -4,8 +4,8 @@ interface Service {
     fun getUser(): User
 }
 
-class DefaultService(private val repository: Repository) : Service {
-    override fun getUser(): User {
-        return repository.getUser()
-    }
+class DefaultService(
+    private val repository: Repository,
+) : Service {
+    override fun getUser(): User = repository.getUser()
 }
