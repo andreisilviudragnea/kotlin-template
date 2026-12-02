@@ -17,7 +17,7 @@ dependencies {
     testImplementation("io.kotest:kotest-assertions-core:6.2.7")
     testImplementation("io.kotest:kotest-assertions-table:6.2.7")
     testImplementation("org.assertj:assertj-core:3.27.7")
-    testImplementation("io.mockk:mockk:1.14.12")
+    testImplementation("io.mockk:mockk:1.14.13")
 }
 
 tasks.test {
